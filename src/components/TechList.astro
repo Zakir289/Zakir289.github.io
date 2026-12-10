@@ -1,0 +1,17 @@
+---
+type Props = { items: string[]; class?: string };
+const { items, class: className } = Astro.props;
+---
+
+<ul
+  class:list={["flex flex-wrap gap-x-2 gap-y-1.5 text-sm", className]}
+  aria-label="Technologies"
+>
+  {
+    items.map(item => (
+      <li class="border-border bg-muted/40 rounded border px-2 py-0.5 opacity-90">
+        {item}
+      </li>
+    ))
+  }
+</ul>

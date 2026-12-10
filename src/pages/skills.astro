@@ -1,0 +1,28 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import TechList from "@/components/TechList.astro";
+import { skills } from "@/data/resume";
+import config from "@/config";
+---
+
+<Layout title={`Skills | ${config.site.title}`}>
+  <Header />
+  <Breadcrumb />
+  <Main pageTitle="Skills" pageDesc="What I work with, grouped by area.">
+    <div class="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+      {
+        skills.map(({ group, items }) => (
+          <section>
+            <h2 class="text-accent mb-3 text-lg font-semibold">{group}</h2>
+            <TechList items={items} />
+          </section>
+        ))
+      }
+    </div>
+  </Main>
+  <Footer />
+</Layout>

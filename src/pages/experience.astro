@@ -1,0 +1,54 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import TechList from "@/components/TechList.astro";
+import { experience, education } from "@/data/resume";
+import config from "@/config";
+---
+
+<Layout title={`Experience | ${config.site.title}`}>
+  <Header />
+  <Breadcrumb />
+  <Main
+    pageTitle="Experience"
+    pageDesc="12+ years across banking platforms, enterprise SaaS and startups."
+  >
+    <ol class="border-border relative ms-2 border-s-2">
+      {
+        experience.map(role => (
+          <li class="relative mb-10 ps-6">
+            <span
+              aria-hidden="true"
+              class="bg-accent border-background absolute -start-[9px] top-1.5 size-4 rounded-full border-2"
+            />
+            <p class="text-sm opacity-75">
+              {role.start} – {role.end} · {role.location}
+            </p>
+            <h2 class="text-xl font-semibold">
+              {role.title} <span class="text-accent">@ {role.company}</span>
+            </h2>
+            <p class="mt-1 italic opacity-90">{role.summary}</p>
+            <ul class="mt-3 list-disc space-y-1.5 ps-5 marker:opacity-60">
+              {role.highlights.map(item => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            <TechList items={role.tech} class="mt-3" />
+          </li>
+        ))
+      }
+    </ol>
+
+    <section class="border-border mt-4 border-t pt-8">
+      <h2 class="text-xl font-semibold">Education</h2>
+      <p class="mt-2">
+        {education.degree} — {education.school}{" "}
+        <span class="opacity-75">({education.years})</span>
+      </p>
+    </section>
+  </Main>
+  <Footer />
+</Layout>
