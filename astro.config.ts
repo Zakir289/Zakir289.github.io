@@ -24,6 +24,8 @@ import config from "./astro-paper.config";
 
 export default defineConfig({
   site: config.site.url,
+  // The site is served from https://zakir289.github.io/AboutMe/
+  base: "/AboutMe",
   integrations: [
     mdx(),
     sitemap({

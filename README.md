@@ -61,11 +61,11 @@ Create `src/content/posts/my-note.md` with `title`, `description`, `pubDatetime`
 
 ## Deploy
 
-The site is hosted on GitHub Pages at **https://zakir289.github.io**.
+The site is hosted on GitHub Pages at **https://zakir289.github.io/AboutMe/**. The plain address https://zakir289.github.io/ (and `/aboutme`) redirects there.
 
-Every push to the `main` branch runs `.github/workflows/deploy.yml`, which builds the site and publishes it. Progress shows under the repo's **Actions** tab; a deploy usually takes 1–2 minutes.
+Every push to the `main` branch runs `.github/workflows/deploy.yml`, which builds the site, places it under `/AboutMe` with `scripts/prepare-pages.sh`, and publishes it. Progress shows under the repo's **Actions** tab; a deploy usually takes 1–2 minutes.
 
-To use a custom domain later, add it under the repo's Settings → Pages, then change `site.url` in `astro-paper.config.ts`.
+To use a custom domain later, add it under the repo's Settings → Pages, then change `site.url` in `astro-paper.config.ts`. To move the site to a different path, change `base` in `astro.config.ts` and `BASE` in `scripts/prepare-pages.sh`.
 
 ## Credits
 

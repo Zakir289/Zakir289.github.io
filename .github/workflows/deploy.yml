@@ -38,10 +38,13 @@ jobs:
       - name: Build site
         run: pnpm run build
 
+      - name: Place site under /AboutMe and add redirects
+        run: bash scripts/prepare-pages.sh
+
       - name: Upload site
         uses: actions/upload-pages-artifact@v5
         with:
-          path: dist
+          path: _site
 
   deploy:
     needs: build
